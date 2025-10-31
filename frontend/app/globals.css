@@ -1,0 +1,339 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "leaflet/dist/leaflet.css";
+
+/* Tailwind v4 Theme Configuration */
+@theme {
+  --color-walmart-blue: #0071ce;
+  --color-walmart-yellow: #ffc220;
+  --color-walmart-orange: #ff6900;
+  --color-walmart-green: #00c851;
+  --color-walmart-navy: #004c91;
+  --color-walmart-light-blue: #e3f2fd;
+  --color-walmart-dark-blue: #003366;
+}
+
+/* Enhanced Walmart-themed card styles for better visibility */
+.walmart-card-enhanced {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 113, 206, 0.15);
+  transition: all 0.3s ease;
+}
+
+.walmart-card-enhanced:hover {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(0, 113, 206, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 113, 206, 0.15);
+}
+
+/* Enhanced stats tiles */
+.walmart-stat-tile {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.walmart-stat-tile:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.walmart-stat-tile-blue {
+  border-image: linear-gradient(135deg, #0071ce, #004c91) 1;
+}
+
+.walmart-stat-tile-green {
+  border-image: linear-gradient(135deg, #00c851, #2e7d32) 1;
+}
+
+.walmart-stat-tile-orange {
+  border-image: linear-gradient(135deg, #ff6900, #e65100) 1;
+}
+
+.walmart-stat-tile-yellow {
+  border-image: linear-gradient(135deg, #ffc220, #ff8f00) 1;
+}
+
+/* Enhanced hover effects for better interactivity */
+.walmart-card-enhanced {
+  position: relative;
+  overflow: hidden;
+}
+
+.walmart-card-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 113, 206, 0.05), transparent);
+  transition: left 0.5s ease;
+  z-index: 1;
+}
+
+.walmart-card-enhanced:hover::before {
+  left: 100%;
+}
+
+.walmart-card-enhanced > * {
+  position: relative;
+  z-index: 2;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #0a0a0a;
+  --card-foreground: #ededed;
+  --popover: #0a0a0a;
+  --popover-foreground: #ededed;
+  --primary: #0071ce;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #f1f5f9;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #f1f5f9;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #1e293b;
+  --input: #1e293b;
+  --ring: #0071ce;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Beautiful animations and enhancements */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(0, 113, 206, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(0, 113, 206, 0.6);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animation-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animation-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animation-slideInRight {
+  animation: slideInRight 0.6s ease-out forwards;
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.shimmer-bg {
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent);
+  background-size: 200px 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+/* Walmart-themed gradients */
+.walmart-gradient {
+  background: linear-gradient(135deg, #0071ce 0%, #004c91 100%);
+}
+
+.walmart-gradient-yellow {
+  background: linear-gradient(135deg, #ffc220 0%, #ff6900 100%);
+}
+
+.walmart-card-hover {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.walmart-card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(0, 113, 206, 0.25);
+  border-color: rgba(0, 113, 206, 0.2);
+}
+
+/* Enhanced button styles */
+.btn-walmart {
+  background: linear-gradient(135deg, #0071ce 0%, #004c91 100%);
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-walmart::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-walmart:hover::before {
+  left: 100%;
+}
+
+.btn-walmart:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 113, 206, 0.4);
+}
+
+/* Enhanced glass morphism effects */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+}
+
+.glass-card-dark {
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+/* Beautiful scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #0071ce, #004c91);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #004c91, #0071ce);
+}
+
+/* Enhanced loading states */
+.loading-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.walmart-text-gradient {
+  background: linear-gradient(135deg, #0071ce 0%, #004c91 50%, #ffc220 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Enhanced map styles */
+.maplibregl-popup-content {
+  border-radius: 12px !important;
+  padding: 16px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: white !important;
+}
+
+/* Enhanced form inputs */
+.enhanced-input {
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.enhanced-input:focus {
+  border-color: #0071ce;
+  box-shadow: 0 0 0 3px rgba(0, 113, 206, 0.1);
+  background: white;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}

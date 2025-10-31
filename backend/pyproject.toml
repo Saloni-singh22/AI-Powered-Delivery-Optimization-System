@@ -1,0 +1,42 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anyio>=4.9.0",
+    "black>=25.1.0",
+    "celery>=5.5.3",
+    "email-validator>=2.2.0",
+    "fastapi>=0.116.1",
+    "flake8>=7.3.0",
+    "geopy>=2.4.1",
+    "gunicorn>=23.0.0",
+    "httpcore>=1.0.9",
+    "httpx>=0.28.1",
+    "loguru>=0.7.3",
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.6.15",
+    "motor>=3.7.1",
+    "mypy>=1.16.1",
+    "neo4j>=5.28.1",
+    "passlib[bcrypt]>=1.7.4",
+    "pre-commit>=4.2.0",
+    "pydantic>=2.11.7",
+    "pydantic-settings>=2.10.1",
+    "pymongo>=4.13.2",
+    "pytest>=8.4.1",
+    "pytest-asyncio>=1.0.0",
+    "pytest-mock>=3.14.1",
+    "python-dotenv>=1.1.1",
+    "python-jose[cryptography]>=3.5.0",
+    "python-json-logger>=3.3.0",
+    "python-multipart>=0.0.20",
+    "pytz>=2025.2",
+    "redis>=6.2.0",
+    "requests>=2.32.4",
+    "typing-extensions>=4.14.1",
+    "uvicorn>=0.35.0",
+    "websockets>=15.0.1",
+]

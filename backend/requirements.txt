@@ -1,0 +1,70 @@
+# FastAPI and core dependencies
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+
+# Database dependencies
+pymongo
+motor
+neo4j
+
+# External API integrations
+httpx
+requests
+
+# WebSocket support
+websockets
+
+# Authentication and security
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+
+# Environment variables
+python-dotenv
+
+# CORS middleware (included with FastAPI)
+# python-cors is deprecated - CORS is handled by FastAPI middleware
+
+# Async support (built into Python 3.9+)
+# asyncio - No longer needed as separate package
+
+# Data validation and serialization
+email-validator
+typing-extensions
+
+# HTTP client enhancements
+httpcore
+anyio
+
+# Logging
+loguru
+
+# Weather and Maps API dependencies
+geopy
+pytz
+
+# Background tasks and scheduling
+celery
+redis
+
+# Testing
+pytest
+pytest-asyncio
+pytest-mock
+httpx
+
+# Development tools
+black
+flake8
+mypy
+pre-commit
+
+# Documentation
+mkdocs
+mkdocs-material
+
+# Production deployment
+gunicorn
+python-json-logger
